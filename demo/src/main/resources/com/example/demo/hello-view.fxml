@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.demo.controller.MainController"
+            prefWidth="960" prefHeight="700">
+
+    <top>
+        <HBox style="-fx-background-color: #2c3e50; -fx-padding: 14 20 14 20; -fx-alignment: CENTER_LEFT;">
+            <Label text="Sistema de Estacionamento"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE"
+                 style="-fx-tab-min-width: 140px; -fx-tab-min-height: 30px;">
+
+            <!-- ============================================================ -->
+            <!-- TAB 1 — Cadastrar Veículo                                    -->
+            <!-- ============================================================ -->
+            <Tab text="Cadastrar Veículo">
+                <ScrollPane fitToWidth="true">
+                    <VBox spacing="12" style="-fx-padding: 20;">
+
+                        <Label text="Novo Veículo"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+                        <GridPane hgap="12" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="110" prefWidth="110"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="Placa:"   GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtPlaca" promptText="Ex: ABC1D23"
+                                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Modelo:"  GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtModelo" promptText="Ex: Gol 1.0"
+                                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Cor:"     GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtCor" promptText="Ex: Vermelho"
+                                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Tipo:"    GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cbTipo" prefWidth="200"
+                                      GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <HBox spacing="10">
+                            <Button text="Cadastrar" onAction="#cadastrarVeiculo"
+                                    style="-fx-background-color: #27ae60; -fx-text-fill: white;
+                                           -fx-font-weight: bold; -fx-padding: 7 18 7 18;"/>
+                            <Button text="Limpar" onAction="#limparCadastro"
+                                    style="-fx-padding: 7 18 7 18;"/>
+                        </HBox>
+
+                        <Label fx:id="lblMsgCadastro"/>
+
+                        <Separator/>
+
+                        <Label text="Veículos Cadastrados"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                        <TableView fx:id="tabelaVeiculos" prefHeight="250">
+                            <columns>
+                                <TableColumn fx:id="colVeiculoPlaca"  text="Placa"/>
+                                <TableColumn fx:id="colVeiculoModelo" text="Modelo"/>
+                                <TableColumn fx:id="colVeiculoCor"    text="Cor"/>
+                                <TableColumn fx:id="colVeiculoTipo"   text="Tipo"/>
+                            </columns>
+                            <placeholder><Label text="Nenhum veículo cadastrado"/></placeholder>
+                        </TableView>
+
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ============================================================ -->
+            <!-- TAB 2 — Registrar Entrada                                    -->
+            <!-- ============================================================ -->
+            <Tab text="Registrar Entrada">
+                <VBox spacing="15" style="-fx-padding: 20;">
+
+                    <Label text="Registrar Entrada"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+                    <GridPane hgap="12" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="130" prefWidth="130"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Veículo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbVeiculoEntrada" prefWidth="320"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Vaga:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbVagaEntrada" prefWidth="180"
+                                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <Button text="Registrar Entrada" onAction="#registrarEntrada"
+                            style="-fx-background-color: #2980b9; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-padding: 8 20 8 20;"/>
+
+                    <Label fx:id="lblMsgEntrada"/>
+
+                </VBox>
+            </Tab>
+
+            <!-- ============================================================ -->
+            <!-- TAB 3 — Registrar Saída                                      -->
+            <!-- ============================================================ -->
+            <Tab text="Registrar Saída">
+                <VBox spacing="15" style="-fx-padding: 20;">
+
+                    <Label text="Registrar Saída"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+                    <GridPane hgap="12" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="130" prefWidth="130"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Veículo estacionado:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbVeiculoSaida" prefWidth="320"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Hora de entrada:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblEntradaSaida" text="—"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Vaga:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblVagaSaida" text="—"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <Button text="Registrar Saída" onAction="#registrarSaida"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-padding: 8 20 8 20;"/>
+
+                    <Label fx:id="lblMsgSaida"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                </VBox>
+            </Tab>
+
+            <!-- ============================================================ -->
+            <!-- TAB 4 — Veículos Estacionados                                -->
+            <!-- ============================================================ -->
+            <Tab text="Estacionados">
+                <VBox spacing="10" style="-fx-padding: 20;">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Veículos Estacionados Agora"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                        <Button text="↺ Atualizar" onAction="#atualizarEstacionados"/>
+                    </HBox>
+                    <TableView fx:id="tabelaEstacionados" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colEstPlaca"   text="Placa"/>
+                            <TableColumn fx:id="colEstModelo"  text="Modelo"/>
+                            <TableColumn fx:id="colEstCor"     text="Cor"/>
+                            <TableColumn fx:id="colEstTipo"    text="Tipo"/>
+                            <TableColumn fx:id="colEstVaga"    text="Vaga"/>
+                            <TableColumn fx:id="colEstEntrada" text="Entrada"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Nenhum veículo estacionado no momento"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- ============================================================ -->
+            <!-- TAB 5 — Histórico                                            -->
+            <!-- ============================================================ -->
+            <Tab text="Histórico">
+                <VBox spacing="10" style="-fx-padding: 20;">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Histórico de Movimentações"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                        <Button text="↺ Atualizar" onAction="#atualizarHistorico"/>
+                    </HBox>
+                    <TableView fx:id="tabelaHistorico" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colHistPlaca"   text="Placa"/>
+                            <TableColumn fx:id="colHistModelo"  text="Modelo"/>
+                            <TableColumn fx:id="colHistTipo"    text="Tipo"/>
+                            <TableColumn fx:id="colHistVaga"    text="Vaga"/>
+                            <TableColumn fx:id="colHistEntrada" text="Entrada"/>
+                            <TableColumn fx:id="colHistSaida"   text="Saída"/>
+                            <TableColumn fx:id="colHistValor"   text="Valor"/>
+                            <TableColumn fx:id="colHistDuracao" text="Duração"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Nenhuma movimentação registrada"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>
